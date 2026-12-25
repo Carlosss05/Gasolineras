@@ -2,7 +2,7 @@
 
 Cada versión de Android se publica en [Releases](https://github.com/Carlosss05/Gasolineras/releases) y la web en [carlosss05.github.io/Gasolineras](https://carlosss05.github.io/Gasolineras/).
 
-## Próxima versión
+## 1.4.1 — diciembre de 2026
 
 - **App de Android:** la de la 1.4.0 no llegó a publicarse por un cambio en las herramientas de compilación de GitHub. Esta versión la trae, con todas las novedades de la 1.4.0: "¿Dónde reposto?" (a qué gasolinera te compensa ir contando el viaje), arranque instantáneo con los últimos precios, siluetas de carga y más seguridad.
 - **Mensajes más claros** cuando el servicio de precios del Ministerio está caído o en mantenimiento (antes decía "sin conexión", como si fallara tu internet).
