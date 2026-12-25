@@ -878,7 +878,7 @@ Widget? _statusView(BuildContext context, StationsController c) {
     if (c.error != null) {
       return _Message(
         icon: Icons.cloud_off_rounded,
-        title: 'Sin conexión con los precios',
+        title: 'No llegan los precios',
         text: '${c.error}',
         action: FilledButton(onPressed: c.refresh, child: const Text('Reintentar')),
       );
@@ -1138,7 +1138,7 @@ class _OfflineNotice extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Sin conexión: estos son los últimos precios guardados.',
+                'No se han podido actualizar: estos son los últimos precios guardados.',
                 style: theme.textTheme.bodySmall?.copyWith(color: color, fontWeight: FontWeight.w600),
               ),
             ),

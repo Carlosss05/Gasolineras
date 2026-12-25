@@ -298,17 +298,17 @@ void main() {
 
   testWidgets('si no se pueden actualizar los precios, se avisa y se puede reintentar', (tester) async {
     final (c, repo) = await _pumpHome(tester, scope: _alicante);
-    expect(find.textContaining('Sin conexión'), findsNothing);
+    expect(find.textContaining('No se han podido actualizar'), findsNothing);
 
     repo.fail = true;
     await c.refresh();
     await tester.pumpAndSettle();
-    expect(find.text('Sin conexión: estos son los últimos precios guardados.'), findsOneWidget);
+    expect(find.text('No se han podido actualizar: estos son los últimos precios guardados.'), findsOneWidget);
     expect(find.text('30 gasolineras'), findsOneWidget); // la lista sigue ahí
 
     repo.fail = false;
     await tester.tap(find.text('Reintentar'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Sin conexión'), findsNothing);
+    expect(find.textContaining('No se han podido actualizar'), findsNothing);
   });
 }

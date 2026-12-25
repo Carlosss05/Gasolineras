@@ -59,7 +59,15 @@ async function networkFirst(req, cacheName, timeoutMs) {
   const cache = await caches.open(cacheName);
   try {
     const res = await withTimeout(fetch(req), timeoutMs);
-    if (res.ok) cache.put(req, res.clone());
+    if (res.ok) {
+      cache.put(req, res.clone());
+      return res;
+    }
+    // Servidor caído o en mantenimiento (5xx): mejor lo último que se guardó.
+    if (res.status >= 500) {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+    }
     return res;
   } catch (err) {
     const cached = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });

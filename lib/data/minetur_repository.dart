@@ -152,7 +152,12 @@ class MineturRepository implements FuelPriceRepository {
 
   static const _invalidData = 'El servicio de precios ha devuelto datos no válidos. Inténtalo más tarde.';
 
-  static const _noConnection = 'No se ha podido conectar con el servicio de precios.';
+  // El servicio del Ministerio a veces se cae o está en mantenimiento; desde
+  // el navegador eso no se distingue de no tener internet, así que se dicen
+  // las dos cosas.
+  static const _noConnection =
+      'No llegan datos del servicio de precios del Ministerio. Comprueba tu conexión o prueba en un rato: '
+      'a veces está en mantenimiento.';
 
   Future<Object?> _getJson(String url) async {
     final bytes = await _get(url, maxBytes: maxListBytes);
@@ -175,7 +180,12 @@ class MineturRepository implements FuelPriceRepository {
       throw FuelApiException(_noConnection);
     }
     if (res.statusCode != 200) {
-      throw FuelApiException('El servicio de precios respondió con error ${res.statusCode}.');
+      throw FuelApiException(
+        res.statusCode >= 500
+            ? 'El servicio de precios del Ministerio no está disponible ahora mismo (error ${res.statusCode}). '
+                  'Suele ser un mantenimiento: prueba en un rato.'
+            : 'El servicio de precios respondió con error ${res.statusCode}.',
+      );
     }
     if ((res.contentLength ?? 0) > maxBytes) throw FuelApiException(_invalidData);
 
