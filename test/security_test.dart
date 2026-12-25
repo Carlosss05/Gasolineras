@@ -343,6 +343,19 @@ void main() {
       expect(dependabot, contains('package-ecosystem: pub'));
     });
 
+    test('todas las compilaciones usan la misma versión de Flutter, fijada', () {
+      // Sin fijarla, GitHub usa la última estable al salir: así se rompió la
+      // publicación de Android con Flutter 3.50 sin que cambiara el código.
+      final versions = <String, String?>{
+        for (final name in ['pages.yml', 'android.yml', 'security.yml'])
+          name: RegExp(
+            r'flutter-version:\s*(\d+\.\d+\.\d+)',
+          ).firstMatch(File('${root.path}/.github/workflows/$name').readAsStringSync())?.group(1),
+      };
+      expect(versions.values, everyElement(isNotNull), reason: '$versions');
+      expect(versions.values.toSet(), hasLength(1), reason: '$versions');
+    });
+
     test('la clave de firma y los secretos están excluidos de git', () {
       final gitignore = File('${root.path}/.gitignore').readAsStringSync();
       final androidIgnore = File('${root.path}/android/.gitignore').readAsStringSync();

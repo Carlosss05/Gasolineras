@@ -24,10 +24,12 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
+          # Versión fija, la misma en los tres workflows (ver security.yml).
+          flutter-version: 3.47.9
           cache: true
       - run: flutter pub get
-      - run: flutter test
-      - run: flutter build web --release --base-href /Gasolineras/
+      - run: bash tool/ci_run.sh flutter test
+      - run: bash tool/ci_run.sh flutter build web --release --base-href /Gasolineras/
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: build/web

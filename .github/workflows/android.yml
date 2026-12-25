@@ -23,9 +23,11 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
+          # Versión fija, la misma en los tres workflows (ver security.yml).
+          flutter-version: 3.47.9
           cache: true
       - run: flutter pub get
-      - run: flutter test
+      - run: bash tool/ci_run.sh flutter test
 
       - name: Preparar la clave de firma
         env:
@@ -52,13 +54,13 @@ jobs:
 
           # APK principal: solo arm64-v8a (casi todos los móviles), ~1/3 del tamaño.
           # Flutter le asigna el código de versión 2000 + número de build.
-          flutter build apk --release --split-per-abi --target-platform android-arm64 \
+          bash tool/ci_run.sh flutter build apk --release --split-per-abi --target-platform android-arm64 \
             --build-number=${{ github.run_number }}
           mv "$OUT/app-arm64-v8a-release.apk" "Gasolineras-$VERSION.apk"
 
           # APK universal para móviles antiguos, con el mismo código de versión
           # para que se pueda pasar de uno a otro y ambos se actualicen encima.
-          flutter build apk --release --build-number=$((2000 + ${{ github.run_number }}))
+          bash tool/ci_run.sh flutter build apk --release --build-number=$((2000 + ${{ github.run_number }}))
           mv "$OUT/app-release.apk" "Gasolineras-$VERSION-universal.apk"
           ls -lh Gasolineras-*.apk
 
